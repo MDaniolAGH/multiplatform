@@ -37,9 +37,9 @@ Each lab has a one-page cheatsheet, linked in the menu.
 | Component | Weight |
 |-----------|--------|
 | Individual foundations: assignments A1, A2 and A3, from Labs 1–3 (5% each) | 15% |
-| Sprint reviews (3×) | 25% |
-| Final project and presentation | 50% |
-| Peer evaluation | 10% |
+| Final project and presentation | 85% |
+
+Sprint reviews, including the [project proposal](templates/project-proposal/PROPOSAL_TEMPLATE.md) at the end of sprint 1, are required but not graded: they give your team feedback before the final project. Peer evaluation has no weight of its own, but it can lower the project grade of a member who did not contribute.
 
 Each assignment's task, deadline and grading criteria are in its lab workbook. Details and dates of the team components are published later in the course.
 

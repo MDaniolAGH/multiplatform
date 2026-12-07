@@ -39,6 +39,7 @@ hooks:
   - hooks/strip_presenter_notes.py
   - hooks/cache_bust.py
   - hooks/glossary_scope.py
+  - hooks/guide_widgets.py
 
 plugins:
   - search: {}
@@ -58,7 +59,11 @@ nav:
   - Home: README.md
   - Getting Ready: resources/GETTING_READY.md
   - Guides:
+    - "Idea Validation: Is the Problem Worth Solving?": guides/idea-validation/README.md
+    - "Product Discovery: From Request to Recommendation": guides/product-discovery/README.md
+    - "Project Proposal Template": templates/project-proposal/PROPOSAL_TEMPLATE.md
     - "Agentic SDLC: From Idea to Merge": guides/agentic-sdlc/README.md
+    - "Launch to the Market: From Merge to Users": guides/launch/README.md
   - Meeting 1:
     - "Lecture 1: Mobile Systems and Multiplatform Development": lectures/lecture-01-mobile-systems/README.md
     - "Lab 1: Terminal, Git & GitHub": labs/lab-01-terminal-git/README.md
@@ -78,6 +83,7 @@ extra_javascript:
   - assets/javascripts/enhanced-tooltips.js
   - assets/javascripts/quiz-correct-only-reveal.js
   - assets/javascripts/agentic-sdlc.js
+  - assets/javascripts/product-guides.js
 
 extra_css:
   - assets/stylesheets/course-theme.css
@@ -88,6 +94,7 @@ extra_css:
   - assets/stylesheets/quiz-overrides.css
   - assets/stylesheets/progress-breadcrumb.css
   - assets/stylesheets/agentic-sdlc.css
+  - assets/stylesheets/product-guides.css
 
 exclude_docs: |
   **/INSTRUCTOR_GUIDE.md
@@ -110,6 +117,8 @@ exclude_docs: |
   **/*.toml
   **/*.lock
   **/*.sh
+  # MkDocs skips docs/templates/ by default; the project proposal page lives there.
+  !/templates/
 
 markdown_extensions:
   - abbr

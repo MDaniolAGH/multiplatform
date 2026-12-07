@@ -405,7 +405,7 @@ The context window (Section 2) is short-term memory: it lasts for one task. **Pr
     ```markdown
     # Notes
 
-    ## 2026-11-12: entries from the API (spike)
+    ## 2026-11-12: restoring entries from a backup file (spike)
     - createdAt is parsed from an ISO 8601 string. A trailing "Z" means
       UTC: call toLocal() before grouping entries by day.
     - Known problem: no loading indicator yet.
@@ -504,7 +504,7 @@ What it does     Shows, for the current week (Monday to Sunday), the average
 Value            Users notice patterns ("Mondays are hard") without scrolling
                  the history. It is the first view that turns single entries
                  into information.
-Integrates with  The existing list of MoodEntry values; later, GET /moods.
+Integrates with  The existing list of MoodEntry values, stored on the phone.
 Constraints      No new packages. Computed on the device. Days follow the
                  phone's local time. Works with zero entries. Mood data is
                  health data: it stays on the device.
@@ -782,7 +782,7 @@ The earlier a check runs, the cheaper the fix. The same checks run in three plac
       gate:
         runs-on: ubuntu-latest
         steps:
-          - uses: actions/checkout@v4
+          - uses: actions/checkout@v7
           - uses: subosito/flutter-action@v2
             with:
               channel: stable
