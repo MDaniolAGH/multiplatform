@@ -4,7 +4,7 @@
 
 <div class="lab-meta" markdown>
 <div class="lab-meta__row"><span class="lab-meta__label">Course</span> Multiplatform Mobile Software Engineering in Practice</div>
-<div class="lab-meta__row"><span class="lab-meta__label">Type</span> Guide. Read it at the start of sprint 1, the discovery sprint, before your team chooses what to build</div>
+<div class="lab-meta__row"><span class="lab-meta__label">Type</span> Guide 1 of 4. Read it at the start of sprint 1, the discovery sprint, before your team chooses what to build</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Reading time</span> about 30 min, plus the exercises</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Leads to</span> <span>The <a href="../product-discovery/">Product Discovery guide</a>, for when somebody asks you to build something</span></div>
 </div>

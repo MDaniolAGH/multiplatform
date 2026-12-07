@@ -4,7 +4,7 @@
 
 <div class="lab-meta" markdown>
 <div class="lab-meta__row"><span class="lab-meta__label">Course</span> Multiplatform Mobile Software Engineering in Practice</div>
-<div class="lab-meta__row"><span class="lab-meta__label">Type</span> Guide. Read it during sprint 1, the discovery sprint, and keep it open during the project</div>
+<div class="lab-meta__row"><span class="lab-meta__label">Type</span> Guide 2 of 4. Read it during sprint 1, the discovery sprint, and keep it open during the project</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Reading time</span> about 45 min, plus about 20 min of exercises</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Builds on</span> <span>The <a href="../idea-validation/">Idea Validation guide</a>; leads to the <a href="../agentic-sdlc/">Agentic SDLC guide</a>, which shows how to build the result</span></div>
 </div>

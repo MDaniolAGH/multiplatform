@@ -4,7 +4,7 @@
 
 <div class="lab-meta" markdown>
 <div class="lab-meta__row"><span class="lab-meta__label">Course</span> Multiplatform Mobile Software Engineering in Practice</div>
-<div class="lab-meta__row"><span class="lab-meta__label">Type</span> Guide. Read it before Lab 4 and keep it open during project work</div>
+<div class="lab-meta__row"><span class="lab-meta__label">Type</span> Guide 3 of 4. Read it before Lab 4 and keep it open during project work</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Reading time</span> about 40 min</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Builds on</span> Lecture 3 (working with a coding agent) and Lecture 4 (acceptance criteria, plan and diff review)</div>
 </div>

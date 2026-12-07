@@ -4,7 +4,7 @@
 
 <div class="lab-meta" markdown>
 <div class="lab-meta__row"><span class="lab-meta__label">Course</span> Multiplatform Mobile Software Engineering in Practice</div>
-<div class="lab-meta__row"><span class="lab-meta__label">Type</span> Guide. Read it before anything you build reaches real users, and before your final presentation</div>
+<div class="lab-meta__row"><span class="lab-meta__label">Type</span> Guide 4 of 4. Read it before anything you build reaches real users, and before your final presentation</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Reading time</span> about 55 min, best read in three parts: sections 1–3 when you add accounts to your app; 4–5 (with the release checklist in section 7) before your pilot; and 6–8 before the final presentation</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Builds on</span> <span>The <a href="../product-discovery/">Product Discovery guide</a> (what the product promises) and the <a href="../agentic-sdlc/">Agentic SDLC guide</a> (the paper trail from goal to merge)</span></div>
 </div>

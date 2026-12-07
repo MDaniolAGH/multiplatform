@@ -59,11 +59,11 @@ nav:
   - Home: README.md
   - Getting Ready: resources/GETTING_READY.md
   - Guides:
-    - "Idea Validation: Is the Problem Worth Solving?": guides/idea-validation/README.md
-    - "Product Discovery: From Request to Recommendation": guides/product-discovery/README.md
+    - "1. Idea Validation: Is the Problem Worth Solving?": guides/idea-validation/README.md
+    - "2. Product Discovery: From Request to Recommendation": guides/product-discovery/README.md
     - "Project Proposal Template": templates/project-proposal/PROPOSAL_TEMPLATE.md
-    - "Agentic SDLC: From Idea to Merge": guides/agentic-sdlc/README.md
-    - "Launch to the Market: From Merge to Users": guides/launch/README.md
+    - "3. Agentic SDLC: From Idea to Merge": guides/agentic-sdlc/README.md
+    - "4. Launch to the Market: From Merge to Users": guides/launch/README.md
   - Meeting 1:
     - "Lecture 1: Mobile Systems and Multiplatform Development": lectures/lecture-01-mobile-systems/README.md
     - "Lab 1: Terminal, Git & GitHub": labs/lab-01-terminal-git/README.md
