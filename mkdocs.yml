@@ -83,6 +83,9 @@ nav:
   - Meeting 5:
     - "Lecture 5: Architecture, Shared State and Navigation": lectures/lecture-05-architecture-state-navigation/README.md
     - "Lab 5: Shared State and Navigation": labs/lab-05-shared-state-navigation/README.md
+  - Meeting 6:
+    - "Lecture 6: Asynchronous Programming, HTTP and APIs": lectures/lecture-06-async-http-apis/README.md
+    - "Lab 6: Async Data and Refresh": labs/lab-06-http-api/README.md
   # Release a later meeting by linking its folders under docs/labs and
   # docs/lectures, then adding it here. Only linked folders are published.
 
