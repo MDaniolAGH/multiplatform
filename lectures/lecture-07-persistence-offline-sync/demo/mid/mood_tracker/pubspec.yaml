@@ -1,0 +1,27 @@
+name: mood_tracker
+description: "Mood Tracker, Lecture 7 mid checkpoint: every change of an entry with an owner is saved together with a queued operation (one transaction); the history shows each entry's sync status. Nothing is sent yet."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  http: ^1.7.0
+  intl: ^0.20.2
+  material_ui: ^1.13.0
+  sqflite: ^2.4.7
+  sqflite_common_ffi: ^2.4.8
+  uuid: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

@@ -86,6 +86,9 @@ nav:
   - Meeting 6:
     - "Lecture 6: Asynchronous Programming, HTTP and APIs": lectures/lecture-06-async-http-apis/README.md
     - "Lab 6: Async Data and Refresh": labs/lab-06-http-api/README.md
+  - Meeting 7:
+    - "Lecture 7: Persistence and Offline Synchronization": lectures/lecture-07-persistence-offline-sync/README.md
+    - "Lab 7: Offline Sync Without Losing Edits": labs/lab-07-offline-sync/README.md
   # Release a later meeting by linking its folders under docs/labs and
   # docs/lectures, then adding it here. Only linked folders are published.
 

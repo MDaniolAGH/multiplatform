@@ -32,6 +32,7 @@ Materials are published here as the course progresses.
 | **Meeting 4** | [Lecture 4: Interaction, Local State and Forms](lectures/lecture-04-interaction-state-forms/README.md), with the [starter code](lectures/lecture-04-interaction-state-forms/README.md#get-the-code) | [Lab 4: Interaction and Local State](labs/lab-04-interaction-state/README.md), the first agent-assisted task |
 | **Meeting 5** | [Lecture 5: Architecture, Shared State and Navigation](lectures/lecture-05-architecture-state-navigation/README.md), with the [starter code](lectures/lecture-05-architecture-state-navigation/README.md#get-the-code) | [Lab 5: Shared State and Navigation](labs/lab-05-shared-state-navigation/README.md) |
 | **Meeting 6** | [Lecture 6: Asynchronous Programming, HTTP and APIs](lectures/lecture-06-async-http-apis/README.md), with the [starter code](lectures/lecture-06-async-http-apis/README.md#get-the-code) and the [course backend](mood-tracker-api/README.md) | [Lab 6: Async Data and Refresh](labs/lab-06-http-api/README.md) |
+| **Meeting 7** | [Lecture 7: Persistence and Offline Synchronization](lectures/lecture-07-persistence-offline-sync/README.md), with the [starter code](lectures/lecture-07-persistence-offline-sync/README.md#get-the-code) | [Lab 7: Offline Sync Without Losing Edits](labs/lab-07-offline-sync/README.md) |
 
 Labs 1 and 2 have a one-page cheatsheet, linked in the menu.
 
