@@ -28,7 +28,7 @@ Run `flutter analyze` and `flutter test` after every change, and report their ac
 
 ## Conventions
 
-- Material widgets from `package:flutter/material.dart`.
+- Material widgets from `package:material_ui/material_ui.dart`.
 - State that only one widget needs lives in that widget's `State`. State that several widgets need lives in their closest shared ancestor.
 - Never change a list you were given; build a new one.
 - Create controllers once in a `State` and dispose of them in `dispose()`.

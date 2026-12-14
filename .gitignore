@@ -4,6 +4,9 @@ __pycache__/
 *$py.class
 *.so
 venv/
+.venv/
+.pytest_cache/
+*.db
 .env
 *.egg-info/
 dist/

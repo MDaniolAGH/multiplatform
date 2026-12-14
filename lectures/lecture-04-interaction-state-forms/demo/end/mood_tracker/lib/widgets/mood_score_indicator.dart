@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A coloured circle showing a mood score from 1 to 10.
 class MoodScoreIndicator extends StatelessWidget {

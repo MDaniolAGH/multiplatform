@@ -81,12 +81,12 @@ Before continuing, make sure you understand:
 
 So you know exactly what to expect on day one:
 
-1. **Lab 1 (first):** You'll open a terminal, create directories, initialize a git repository, make commits, and push to GitHub. The lab workbook guides you step by step — no prior experience needed.
-2. **Lecture 1 (second):** What makes mobile systems different, how Android and iOS differ, and which approaches exist for building one app for several platforms, including a first look at Flutter.
+1. **Lecture 1 (first):** What makes mobile systems different, how Android and iOS differ, and which approaches exist for building one app for several platforms, including a first look at Flutter.
+2. **Lab 1 (second):** You'll open a terminal, create directories, initialize a git repository, make commits, and push to GitHub. The lab workbook guides you step by step — no prior experience needed.
 
 **What you need ready:** A working terminal, git installed, a GitHub account with SSH keys set up (see the setup checklist below).
 
-~~You need Flutter experience for the first meeting~~ — you don't. Lab 1 is entirely terminal and Git. You meet Dart in Lab 2 and write your first Flutter screen in Lab 3.
+~~You need Flutter experience for the first meeting~~ — you don't. Lab 1 is entirely terminal and Git. You meet Dart in Lecture 2 and Lab 2, and write your first Flutter screen in Lab 3.
 
 ---
 
@@ -178,7 +178,7 @@ For each Tier 1 and Tier 2 gap, here is **one recommended free resource**. You d
 These topics are covered step-by-step in the course. Pre-studying them is unnecessary and may cause confusion if you learn a different approach:
 
 - **Git & GitHub** — Lab 1 starts from zero with the terminal and Git
-- **Dart programming language** — Lab 2 and Lecture 2 teach Dart from scratch (assuming you know OOP basics)
+- **Dart programming language** — Lecture 2 and Lab 2 teach Dart from scratch (assuming you know OOP basics)
 - **Flutter framework** — Lecture 1 introduces it; from Lab 3 you build with it
 - **Working with coding agents** — taught step by step, before you use one in Lab 4
 - **Interaction and state management** — later lectures, with guided exercises
@@ -416,7 +416,9 @@ That means it worked.
 
 ### Step 3: Install Flutter SDK
 
-Follow the official guide for your platform: [Install Flutter](https://docs.flutter.dev/get-started/install). When the page asks for your target platform, choose **Android** — it works on all operating systems and is what we use in this course.
+Follow the official guide: [Install Flutter](https://docs.flutter.dev/get-started/install). Choose either **Install with VS Code** (the guide's recommendation) or **Download and install manually**. Then, under *Set up target platforms*, set up **Android**: it works on every operating system and is what we use in this course.
+
+The course uses **Flutter 3.50**, the current stable release. If you installed Flutter earlier, run `flutter upgrade` and check that `flutter --version` shows 3.50 or later. Older versions create projects that differ from the course code.
 
 After installation, run:
 ```bash
@@ -494,7 +496,7 @@ You should see output similar to:
 
 ```
 Doctor summary (to see all details, run flutter doctor -v):
-[✓] Flutter (Channel stable, 3.x.x)
+[✓] Flutter (Channel stable, 3.50.x)
 [✓] Android toolchain
 [✓] Xcode (or [!] if not on macOS — that's fine)
 [✓] Chrome
@@ -539,17 +541,17 @@ Each lab's instructions tell you exactly which files to use. You do **not** need
 
 ### Step 9: Verify Python (needed later in the course)
 
-Later labs use Python to run a small backend API. You can do this step now or later. Verify that Python is installed:
+Later labs use Python to run a small backend API, the [course backend](../mood-tracker-api/README.md). You can do this step now or later. Verify that Python is installed:
 
 ```bash
 python3 --version
 ```
 
-You should see `Python 3.8` or higher. If not:
+You should see `Python 3.11` or higher: the course backend needs it. If not:
 
 === "macOS"
 
-    Python 3 comes pre-installed on recent macOS versions (or gets installed with the Xcode Command Line Tools from Step 1). If still missing, install via Homebrew (`brew install python3`) or download from [python.org](https://www.python.org/downloads/).
+    The `python3` that comes with the Xcode Command Line Tools (Step 1) can be older than 3.11. If it is, or if it is missing, install a current version via Homebrew (`brew install python3`) or download it from [python.org](https://www.python.org/downloads/).
 
 === "Linux"
 

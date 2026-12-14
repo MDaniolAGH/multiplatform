@@ -58,6 +58,9 @@ plugins:
 nav:
   - Home: README.md
   - Getting Ready: resources/GETTING_READY.md
+  - Grading: resources/PROJECT_GRADING.md
+  - AI Tools Policy: resources/ai-tools-policy.md
+  - "Course Backend: Mood Tracker API": mood-tracker-api/README.md
   - Guides:
     - "1. Idea Validation: Is the Problem Worth Solving?": guides/idea-validation/README.md
     - "2. Product Discovery: From Request to Recommendation": guides/product-discovery/README.md
@@ -72,6 +75,8 @@ nav:
     - "Lecture 2: Dart, Widgets and Layout": lectures/lecture-02-dart-widgets-layout/README.md
     - "Lab 2: Dart Fundamentals": labs/lab-02-dart-fundamentals/README.md
     - "Lab 2 Cheatsheet": labs/lab-02-dart-fundamentals/CHEATSHEET.md
+  - Meeting 3:
+    - "Lab 3: First Flutter Screen": labs/lab-03-first-flutter-screen/README.md
   - Meeting 4:
     - "Lecture 4: Interaction, Local State and Forms": lectures/lecture-04-interaction-state-forms/README.md
     - "Lab 4: Interaction and Local State": labs/lab-04-interaction-state/README.md
@@ -117,6 +122,8 @@ exclude_docs: |
   **/*.toml
   **/*.lock
   **/*.sh
+  mood-tracker-api/*.txt
+  mood-tracker-api/*.ini
   # MkDocs skips docs/templates/ by default; the project proposal page lives there.
   !/templates/
 

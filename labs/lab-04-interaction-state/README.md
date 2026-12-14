@@ -3,6 +3,7 @@
 <div class="lab-meta" markdown>
 <div class="lab-meta__row"><span class="lab-meta__label">Course</span> Multiplatform Mobile Software Engineering in Practice</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Duration</span> 90 min in class + team setup at home</div>
+<div class="lab-meta__row"><span class="lab-meta__label">Assessment</span> Not graded: from Lab 4 onwards, labs prepare you for the team project</div>
 <div class="lab-meta__row"><span class="lab-meta__label">Prerequisites</span> Lab 3 and A3; Lecture 3 (engineering workflow and agentic SDLC); Lecture 4, earlier in this meeting</div>
 </div>
 
@@ -342,7 +343,8 @@ Form teams of **3–4 students** for the semester project before you leave:
 1. **Find your teammates.** Look for complementary interests: interface design, data and APIs, testing.
 2. **Exchange GitHub usernames.** Everyone needs a GitHub account.
 3. **Create a team channel** on any platform your team prefers.
-4. **Read the AI-use policy together**, so that everyone knows which work is independent and which may be agent-assisted.
+4. **Read the [AI tools policy](../../resources/ai-tools-policy.md) together**, so that everyone knows which work is independent and which may be agent-assisted.
+5. **Plan sprint 1.** Your team builds its own product, not the Mood Tracker. Sprint 1 is the discovery sprint, with no app code yet: read [Guide 1, Idea Validation](../../guides/idea-validation/README.md), then [Guide 2, Product Discovery](../../guides/product-discovery/README.md). It ends with your [project proposal](../../templates/project-proposal/PROPOSAL_TEMPLATE.md) at the sprint 1 review.
 
 ---
 
@@ -470,7 +472,7 @@ The agent reports that all tests pass. In the diff, you see it deleted the test 
 
 ## Reference Solution
 
-Checkpoint 02 (`checkpoints/cp02-interaction-forms/mood_tracker`) is the Mood Tracker after Lab 4. It includes one possible validation and its tests. It is published in the course materials repository after this lab; compare it with your own Part 3.
+Checkpoint 02 (`checkpoints/cp02-interaction-forms/mood_tracker`) is the Mood Tracker after Lab 4. It includes one possible validation and its tests. It is in the course materials repository; compare it with your own Part 3.
 
 ## Further Reading
 

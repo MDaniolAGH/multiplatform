@@ -536,7 +536,7 @@ Why ask a coding agent for a plan before it edits anything?
 
 ## Code and Verification
 
-The code on this page is quoted from the `demo/mid` and `demo/end` projects. The two "versions to review" are deliberately faulty and are not in the repository. Checked with **Flutter 3.35.4 / Dart 3.9.2**: `flutter analyze` reports no issues in all three projects. The tests pass: 7 in `starter`, 13 in `mid` and 19 in `end`. The `end` project was also run as a web build in a browser (screenshots above) and on an Android emulator (Pixel 8, Android 16). It has not been checked on iOS or on a physical device.
+The code on this page is quoted from the `demo/mid` and `demo/end` projects. The two "versions to review" are deliberately faulty and are not in the repository. Checked with **Flutter 3.50.2 / Dart 3.14.2**: `flutter analyze` reports no issues in all three projects. The tests pass: 7 in `starter`, 13 in `mid` and 19 in `end`. The `end` project was also run as a web build in a browser (screenshots above) and, in an earlier run with Flutter 3.35.4 before the move to 3.50, on an Android emulator (Pixel 8, Android 16). On Flutter 3.50.2 it has not yet been run on Android; it has not been checked on iOS or on a physical device.
 
 ## Sources
 

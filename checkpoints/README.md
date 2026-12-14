@@ -4,7 +4,8 @@ Each checkpoint is the complete Mood Tracker app at one point in the course. Use
 
 | Checkpoint | After | Contents |
 |---|---|---|
-| [`cp01-static-screen`](cp01-static-screen/mood_tracker) | Lecture 2 | The static home screen: `MoodEntry` model, `MoodScoreIndicator`, `MoodCard`, `MoodSummary`, a scrolling list that works on narrow phones and wide windows; 7 tests |
+| [`cp01-static-screen`](cp01-static-screen/mood_tracker) | Lecture 2 and Lab 3 | The static home screen: `MoodEntry` model, `MoodScoreIndicator`, `MoodCard`, `MoodSummary`, a scrolling list that works on narrow phones and wide windows; 7 tests |
+| [`cp02-interaction-forms`](cp02-interaction-forms/mood_tracker) | Lab 4 | Adds new entries: `MoodEntryForm` with `MoodScoreSelector`, score and note validation (`validateScore`, `validateNote`), and the list of entries owned by `HomeScreen`, newest first; 14 tests |
 
 ## Run a checkpoint
 
@@ -19,4 +20,4 @@ flutter test
 flutter run
 ```
 
-Checked with Flutter 3.35.4 / Dart 3.9.2: `flutter analyze`, `flutter test` and a web build. Android and iOS behaviour has not been checked yet.
+Checked with Flutter 3.50.2 / Dart 3.14.2: `flutter analyze`, `flutter test` and a web build. Android and iOS behaviour has not been checked yet.

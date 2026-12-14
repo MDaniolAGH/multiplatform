@@ -1029,7 +1029,7 @@ What does `??` do in Dart?
 ## Troubleshooting
 
 ??? question "`dart: command not found`"
-    The Dart SDK is not on your PATH. If you installed Flutter, Dart is bundled inside it — run `flutter doctor` to verify Flutter works, then find the Dart binary at `<flutter-sdk>/bin/cache/dart-sdk/bin/dart`. Alternatively, install Dart separately using the instructions at the top of this lab.
+    The Dart SDK is not on your PATH. If you installed Flutter, Dart is bundled inside it — run `flutter doctor` to verify Flutter works, then find the Dart binary at `<flutter-sdk>/bin/cache/dart-sdk/bin/dart`. Alternatively, install Dart on its own: see [Get the Dart SDK](https://dart.dev/get-dart).
 
 ??? question "Type error: `The argument type 'String?' can't be assigned to 'String'`"
     You are assigning a nullable value (`String?`) to a non-nullable variable (`String`). This commonly happens with `stdin.readLineSync()` which returns `String?`. Use the null assertion operator: `stdin.readLineSync()!` — or provide a default: `stdin.readLineSync() ?? ''`.

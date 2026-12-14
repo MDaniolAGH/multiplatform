@@ -209,7 +209,7 @@ double? averageScore(List<MoodEntry> entries) {
 - **`assert`** checks the 1–10 range while you develop: in a debug build, `MoodEntry(score: 11, …)` throws an error with a clear message. Release builds skip asserts.
 - **`averageScore` returns `double?`**: with no entries there is no average, and `0.0` would look like a real, very bad score.
 
-This is the same class you wrote for assignment A2, now with the field names used by the Flutter app.
+This is the same class you write for assignment A2 in Lab 2, with the same three fields.
 
 ??? note "Optional: enums"
     When a value can only be one of a fixed set, Dart offers an **enum**, and the compiler rejects typos:
@@ -256,17 +256,18 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.9.0                   # Dart SDK versions the project accepts
+  sdk: ^3.14.2                  # Dart SDK versions the project accepts
 
 dependencies:
   flutter:
     sdk: flutter
   intl: ^0.20.2                 # date formatting; added with: flutter pub add intl
+  material_ui: ^1.13.0          # Material Design widgets
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true    # bundles the Material icon font
@@ -277,7 +278,7 @@ YAML expresses structure through indentation with spaces, and wrong indentation 
 ### `main()` calls `runApp()` with the root widget, and Flutter takes over
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'data/sample_entries.dart';
 import 'screens/home_screen.dart';
@@ -392,7 +393,7 @@ The same widget shows any entry; only the argument differs. The card does not kn
 |---|---|
 | All data comes from outside: the constructor, the theme | Owns data that changes while it is on screen, kept in a separate `State` object |
 | Still rebuilds when its parent passes new inputs or the theme or screen size changes | Calls `setState()` to ask for a rebuild |
-| Today: `MoodScoreIndicator`, `MoodCard`, `MoodSummary`, `HomeScreen` | Lab 4 and Lecture 4: a score selector and an entry form |
+| Today: `MoodScoreIndicator`, `MoodCard`, `MoodSummary`, `HomeScreen` | Lab 4: a score selector and an entry form |
 
 **Stateless does not mean "never rebuilds".** Start stateless, and make a widget stateful only when it must remember something that changes while it is visible. You saw the stateful shape in Lecture 1's counter app.
 
@@ -775,8 +776,9 @@ Discuss each question with a neighbour for one minute, then open the suggested a
 
 ### Next
 
-- **Lab 3:** you build this screen yourself, from a starter project, and fix a real overflow along the way. Then assignment A3 asks you to add a feature of your own.
+- **Lab 2, after this lecture:** Dart fundamentals in the terminal, with assignment A2.
 - **Lecture 3: Engineering Workflow and Agentic SDLC.** One small change made with a coding agent, in four steps: describe it with observable acceptance criteria; give the agent the relevant project context; inspect the proposed changes; verify the result and explain it in your own words. Today's Dart, widgets and layout constraints are what you need to judge such a change. Example criterion: *at a narrow width with large text, every note wraps or is cut neatly, every score stays readable, and no card overflows.*
+- **Lab 3, after Lecture 3:** you build this screen yourself, from a starter project, and fix a real overflow along the way. Then assignment A3 asks you to add a feature of your own.
 - **Lecture 4: Interaction, Local State and Forms.** The screen becomes interactive: a tap is an event, the data changes, and the screen rebuilds (UI = f(state)). Lab 4 gets you started.
 
 Optional before Lab 3: read the official page [Understanding constraints](https://docs.flutter.dev/ui/layout/constraints).
@@ -834,7 +836,7 @@ A `ListView` placed directly inside a `Column` fails with *"Vertical viewport wa
 
 ## Code and Verification
 
-The Mood Tracker code on this page is quoted from Checkpoint 01. It was checked with **Flutter 3.35.4 / Dart 3.9.2**: `flutter analyze` reports no issues, 7 widget and unit tests pass (including layouts at 320 and 1280 pixels wide), and the web build was run in a browser for the screenshots. It has not yet been run on Android or iOS devices. The short Dart examples in Section 2 were compiled separately.
+The Mood Tracker code on this page is quoted from Checkpoint 01. It was checked with **Flutter 3.50.2 / Dart 3.14.2**: `flutter analyze` reports no issues, 7 widget and unit tests pass (including layouts at 320 and 1280 pixels wide), and the web build was run in a browser for the screenshots. It has not yet been run on Android or iOS devices. The short Dart examples in Section 2 were compiled separately.
 
 ## Sources
 

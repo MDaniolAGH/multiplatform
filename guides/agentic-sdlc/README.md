@@ -436,7 +436,7 @@ Do not change any file yet.
     - **Docs as code.** The documents live in the repository and change **in the same pull request** as the code they describe (stage 8). Reviewers check them like code.
     - **A wrong document is worse than none.** The agent trusts what it reads. If `ARCHITECTURE.md` describes code that no longer exists, every plan starts from a false premise. That is why the plan prompt asks for contradictions.
     - **Make `AGENTS.md` the index.** Agents read it first, so a line such as "Architecture: see `ARCHITECTURE.md`; decisions: `docs/decisions/`" makes sure the rest is found.
-    - In the Lecture 4 demo project, the *Layout* table in `AGENTS.md` is a tiny architecture document. In your team project, give the architecture, the decisions and the notes their own files from the first sprint.
+    - In the Lecture 4 demo project, the *Layout* table in `AGENTS.md` is a tiny architecture document. In your team project, give the architecture, the decisions and the notes their own files from sprint 2, when the code starts.
 
 ---
 
@@ -1058,10 +1058,11 @@ Copy these into your project and adapt them. They follow the conventions used in
     ## Layers (dependencies point down only)
     | Layer | Folder | Contains | May depend on |
     |---|---|---|---|
-    | Screens | lib/screens/ | screens; own the state | widgets, models, data |
+    | Screens | lib/screens/ | screens; local UI state only (setState) | state, widgets, models |
+    | State | lib/state/ | Riverpod providers that own shared and asynchronous state (from Lecture 5) | models, data |
     | Widgets | lib/widgets/ | reusable UI | models |
     | Models | lib/models/ | pure Dart data and logic | nothing from Flutter |
-    | Data | lib/data/ | sample data, API client | models |
+    | Data | lib/data/ | repositories, API client, local storage, sample data | models |
 
     ## Data flow
     <Where data comes from, who owns it, how it reaches the screen.>
@@ -1165,7 +1166,7 @@ Copy these into your project and adapt them. They follow the conventions used in
 | **Lecture 3** | the whole loop, small | specify → plan → implement → review the diff → verify |
 | **Lecture 4** | 3, 4, 6, 7 | `ACCEPTANCE.md` and `AGENTS.md`, plan first, diff review, analyzer versus tests |
 | **Lab 4, Part 3** | 3 to 7 | your first delegated task, with criteria you wrote before the agent saw the task |
-| **Team project** | all ten | `ARCHITECTURE.md`, decision records and `NOTES.md` from the first sprint; features through pull requests, gates in CI, reviews by teammates |
+| **Team project** | all ten | `ARCHITECTURE.md`, decision records and `NOTES.md` from sprint 2; features through pull requests, gates in CI, reviews by teammates |
 
 ---
 

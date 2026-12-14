@@ -266,10 +266,11 @@ Platform integration stays platform-specific in every approach, even when a plug
 
 ```mermaid
 graph TD
-    F["<b>Framework</b> · written in Dart<br/>widgets, layout, animation, gestures,<br/>Material and Cupertino libraries"]
+    D["<b>Design packages</b> · written in Dart<br/>material_ui (Material) and<br/>cupertino_ui (Cupertino) widgets"]
+    F["<b>Framework</b> · written in Dart<br/>widgets, layout, animation, gestures"]
     E["<b>Engine</b> · mostly C++<br/>draws each frame; text layout,<br/>file and network I/O, Dart runtime"]
     M["<b>Embedder</b> · per platform<br/>starts the app on Android or iOS,<br/>connects it to the OS"]
-    F --> E --> M
+    D --> F --> E --> M
     style F fill:#0E749026,stroke:#0E7490
 ```
 
@@ -277,6 +278,7 @@ graph TD
 - **Flutter draws its own interface.** Its engine paints the pixels instead of asking the OS to create platform buttons and lists. The interface can look the same on both platforms, but Flutter must imitate platform conventions itself.
 - **Packaged like any other app.** To the operating system, a Flutter app looks like a normal Android or iOS app.
 - **Platform access goes through plugins** (Section 6).
+- **Design libraries are packages.** Since Flutter 3.50, the Material and Cupertino widgets come from the `material_ui` and `cupertino_ui` packages, which sit on top of the framework.
 
 ### React Native describes the interface in JavaScript and renders native views
 
@@ -340,7 +342,7 @@ This is a qualitative comparison based on each technology's official documentati
 - **The Flutter SDK** is the toolkit: a library of widgets, the engine that draws the interface, command-line tools to create, run, test and build apps, and access to packages and plugins.
 - **Dart** is the language: typed, object-oriented, with a C-style syntax that will feel familiar if you know Java, C# or JavaScript. During development, Dart runs in a virtual machine that enables hot reload; release builds are compiled to machine code.
 
-Compare: Android has Kotlin plus the Android SDK; Flutter has Dart plus the Flutter SDK. Flutter also targets the web and desktop; this course concentrates on Android and iOS. You do not need prior Dart knowledge: Lab 2 and Lecture 2 cover it.
+Compare: Android has Kotlin plus the Android SDK; Flutter has Dart plus the Flutter SDK. Flutter also targets the web and desktop; this course concentrates on Android and iOS. You do not need prior Dart knowledge: Lecture 2 and Lab 2 cover it.
 
 ### Flutter interfaces are trees of widgets that describe the screen
 
@@ -395,7 +397,7 @@ If you change `_counter` without `setState`, the value changes in memory but the
 
 ??? example "The complete counter app"
     ```dart
-    import 'package:flutter/material.dart';
+    import 'package:material_ui/material_ui.dart';
 
     void main() {
       runApp(const MyApp());
@@ -453,7 +455,7 @@ If you change `_counter` without `setState`, the value changes in memory but the
     }
     ```
 
-    Checked with Flutter 3.35.4 / Dart 3.9.2: `flutter analyze` reports no issues, and a widget test confirms that a tap changes the counter from 0 to 1.
+    Checked with Flutter 3.50.2 / Dart 3.14.2: `flutter analyze` reports no issues, and a widget test confirms that a tap changes the counter from 0 to 1.
 
 ### Hot reload applies code changes to a running app without losing its state
 
@@ -623,8 +625,8 @@ A Flutter app uses a camera plugin. Which statement is true?
 
 ## In This Meeting and Next
 
-- **Before this lecture:** Lab 1 (terminal, Git and GitHub).
-- **Next meeting:** Lab 2 (Dart fundamentals), then Lecture 2 (Dart, widgets and layout), where you start reading and writing Flutter code.
+- **After this lecture:** Lab 1 (terminal, Git and GitHub).
+- **Next meeting:** Lecture 2 (Dart, widgets and layout), where you start reading and writing Flutter code, then Lab 2 (Dart fundamentals).
 
 ## Sources
 

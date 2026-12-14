@@ -28,7 +28,7 @@ Run `flutter analyze` and `flutter test` after every change, and report their ac
 
 ## Conventions
 
-- Material widgets from `package:flutter/material.dart`.
+- Material widgets from `package:material_ui/material_ui.dart`.
 - State that only one widget needs lives in that widget's `State`. The list of entries lives in `HomeScreen`.
 - Error messages are shown to the user in the UI, not only printed to the console.
 - Use `maxNoteLength` from `lib/models/mood_entry.dart` instead of repeating the number.
@@ -38,7 +38,7 @@ Run `flutter analyze` and `flutter test` after every change, and report their ac
 - Change only the files named in the task. Ask before touching any other file.
 - Do not add packages or edit `pubspec.yaml`.
 - Do not delete or weaken tests to make them pass. If a requirement has changed, update the test that checks it and say which test you changed and why.
-- Do not run `git push` or open pull requests; the student does that after reviewing your work.
+- Do not commit, push or open pull requests; the student does that after reviewing your work.
 
 ## When you finish
 
