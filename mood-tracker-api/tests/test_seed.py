@@ -1,12 +1,13 @@
 """The classroom seed command (python -m app.seed)."""
 
+import uuid
 from datetime import datetime, timezone
 
 import pytest
 from pydantic import ValidationError
 
 import app.seed
-from app.models import MoodEntry, User
+from app.models import AppliedOperation, MoodEntry, User
 from app.seed import SAMPLE_ENTRIES, SeedError, main, seed
 
 EMAIL = "demo@example.com"
@@ -58,6 +59,46 @@ def test_seed_reset_sets_password_and_replaces_entries(client, db, login):
     assert result.entries_total == len(SAMPLE_ENTRIES)
     assert login(email=EMAIL, password="new-synthetic-pass").status_code == 200
     assert login(email=EMAIL, password=SEED_PASSWORD).status_code == 401
+
+
+def test_seeded_entries_have_client_ids_and_revision_1(client, login, db):
+    seed(db, EMAIL, SEED_PASSWORD, "demo")
+    token = login(email=EMAIL, password=SEED_PASSWORD).json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+    entries = client.get("/moods", headers=headers).json()["entries"]
+
+    client_ids = [entry["client_id"] for entry in entries]
+    assert len(set(client_ids)) == len(SAMPLE_ENTRIES)
+    assert all(str(uuid.UUID(client_id)) == client_id for client_id in client_ids)
+    assert all(entry["revision"] == 1 for entry in entries)
+
+    # Ready for sync: an update based on revision 1 is applied.
+    body = {"operation_id": str(uuid.uuid4()), "base_revision": 1, "score": 5}
+    response = client.put(f"/moods/by-client-id/{client_ids[0]}", json=body, headers=headers)
+    assert response.status_code == 200
+    assert response.json()["revision"] == 2
+
+
+def test_seed_reset_forgets_only_the_accounts_acknowledgements(client, db, login, auth_headers):
+    seed(db, EMAIL, SEED_PASSWORD, "demo")
+    token = login(email=EMAIL, password=SEED_PASSWORD).json()["access_token"]
+    demo_headers = {"Authorization": f"Bearer {token}"}
+    demo_op = {"operation_id": str(uuid.uuid4()), "base_revision": None, "score": 3,
+               "created_at": "2026-12-10T07:45:00Z"}
+    demo_client_id = str(uuid.uuid4())
+    other_op = {**demo_op, "operation_id": str(uuid.uuid4())}
+    url = f"/moods/by-client-id/{demo_client_id}"
+    assert client.put(url, json=demo_op, headers=demo_headers).status_code == 201
+    assert client.put(url, json=other_op, headers=auth_headers).status_code == 201  # another account
+    assert db.query(AppliedOperation).count() == 2
+
+    seed(db, EMAIL, SEED_PASSWORD, "demo", reset=True)
+    (kept,) = db.query(AppliedOperation).all()
+    assert kept.operation_id == other_op["operation_id"]
+
+    # A phone that sends the demo operation again recreates its entry.
+    assert client.put(url, json=demo_op, headers=demo_headers).status_code == 201
+    assert client.get("/moods", headers=demo_headers).json()["total"] == len(SAMPLE_ENTRIES) + 1
 
 
 def test_seed_applies_registration_rules(db):

@@ -1166,6 +1166,7 @@ Copy these into your project and adapt them. They follow the conventions used in
 | **Lecture 3** | the whole loop, small | specify → plan → implement → review the diff → verify |
 | **Lecture 4** | 3, 4, 6, 7 | `ACCEPTANCE.md` and `AGENTS.md`, plan first, diff review, analyzer versus tests |
 | **Lab 4, Part 3** | 3 to 7 | your first delegated task, with criteria you wrote before the agent saw the task |
+| **Lecture 5 and Lab 5** | 3 to 10 | a first `ARCHITECTURE.md` and an updated `AGENTS.md` in the same change as the code (stage 8); Lab 5 ends with a pull request and a peer review |
 | **Team project** | all ten | `ARCHITECTURE.md`, decision records and `NOTES.md` from sprint 2; features through pull requests, gates in CI, reviews by teammates |
 
 ---

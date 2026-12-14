@@ -21,6 +21,7 @@ from fastapi.responses import JSONResponse
 
 from app.config import CORS_ORIGINS, DEV_SECRET_KEY, SECRET_KEY
 from app.database import Base, engine
+from app.models import OutdatedSchemaError, check_schema
 from app.routers import auth_router, mood_router
 
 # Messages logged here appear in the uvicorn console output.
@@ -39,8 +40,17 @@ async def lifespan(app: FastAPI):
     On startup we create all database tables that do not yet exist.
     `create_all` never changes an existing table: after a change to
     models.py, delete the database file (or use a migration tool such as
-    Alembic, which this teaching project does not).
+    Alembic, which this teaching project does not). So we first check
+    that an existing file matches the models, and stop with the reset
+    instructions if it does not, instead of failing on the first request.
     """
+    try:
+        check_schema(engine)
+    except OutdatedSchemaError as exc:
+        # Logged in full, so that the instructions are not buried in the
+        # traceback that uvicorn prints for a failed startup.
+        logger.error("%s", exc)
+        raise OutdatedSchemaError("Outdated database file: see the instructions above.") from None
     Base.metadata.create_all(bind=engine)
     if SECRET_KEY == DEV_SECRET_KEY:
         logger.warning(
@@ -63,7 +73,7 @@ app = FastAPI(
         "'Multiplatform Mobile Software Engineering in Practice' course at AGH University of Krakow. "
         "All date-times are UTC, written as ISO 8601 with a 'Z' suffix."
     ),
-    version="1.1.0",
+    version="1.2.0",
     lifespan=lifespan,
 )
 

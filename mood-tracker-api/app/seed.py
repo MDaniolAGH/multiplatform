@@ -14,7 +14,10 @@ Running the command again is safe:
     - an existing account is kept as it is (its password is NOT changed);
     - the synthetic entries are added only if the account has no entries.
 Use --reset to set the password again, delete the account's entries and
-recreate the synthetic ones.
+its stored sync acknowledgements, and recreate the synthetic entries.
+
+Every synthetic entry gets a new random client_id (UUID) and revision 1,
+as if it had been created through POST /moods.
 
 Every note below is invented. Never put real personal or health data here.
 """
@@ -31,7 +34,14 @@ from sqlalchemy.orm import Session
 
 from app.auth import hash_password, verify_password
 from app.database import Base, SessionLocal, engine
-from app.models import MoodEntry, User
+from app.models import (
+    AppliedOperation,
+    MoodEntry,
+    OutdatedSchemaError,
+    User,
+    check_schema,
+    new_client_id,
+)
 from app.schemas import UserCreate
 
 # (hours before now, score, note). Invented data only.
@@ -91,6 +101,10 @@ def seed(db: Session, email: str, password: str, username: str, reset: bool = Fa
         user.hashed_password = hash_password(data.password)
         password_set = True
         db.query(MoodEntry).filter(MoodEntry.user_id == user.id).delete()
+        # The acknowledgements describe entries that no longer exist. Without
+        # them, an operation a phone sends again is applied again (and its
+        # entry recreated) instead of being answered with a stale response.
+        db.query(AppliedOperation).filter(AppliedOperation.user_id == user.id).delete()
 
     password_matches = password_set or verify_password(data.password, user.hashed_password)
 
@@ -100,6 +114,8 @@ def seed(db: Session, email: str, password: str, username: str, reset: bool = Fa
         for hours_ago, score, note in SAMPLE_ENTRIES:
             db.add(MoodEntry(
                 user_id=user.id,
+                client_id=new_client_id(),
+                revision=1,
                 score=score,
                 note=note,
                 created_at=now - timedelta(hours=hours_ago),
@@ -130,7 +146,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--reset", action="store_true",
-        help="Set the password again and replace the account's entries with the synthetic ones.",
+        help="Set the password again and replace the account's entries with the synthetic ones "
+             "(also forgets the account's stored sync acknowledgements).",
     )
     args = parser.parse_args(argv)
 
@@ -143,6 +160,11 @@ def main(argv: list[str] | None = None) -> int:
         password = getpass.getpass("Password for the demo account: ")
     username = args.username or args.email.split("@", 1)[0]
 
+    try:
+        check_schema(engine)
+    except OutdatedSchemaError as exc:
+        print(exc, file=sys.stderr)
+        return 1
     Base.metadata.create_all(bind=engine)
     with SessionLocal() as db:
         try:

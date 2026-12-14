@@ -418,7 +418,7 @@ That means it worked.
 
 Follow the official guide: [Install Flutter](https://docs.flutter.dev/get-started/install). Choose either **Install with VS Code** (the guide's recommendation) or **Download and install manually**. Then, under *Set up target platforms*, set up **Android**: it works on every operating system and is what we use in this course.
 
-The course uses **Flutter 3.50**, the current stable release. If you installed Flutter earlier, run `flutter upgrade` and check that `flutter --version` shows 3.50 or later. Older versions create projects that differ from the course code.
+The course uses **Flutter 3.50**, the current stable release. If you installed Flutter earlier, run `flutter upgrade` and check that `flutter --version` shows 3.50.2 or later: the course code needs Dart 3.14.2, which comes with Flutter 3.50.2. Older versions cannot fetch the course projects' packages, and they create projects that differ from the course code.
 
 After installation, run:
 ```bash

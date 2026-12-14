@@ -7,24 +7,36 @@ Routes:
     POST   /moods              -- create a new mood entry.
     GET    /moods              -- list the user's entries (with optional date filter).
     GET    /moods/stats/summary -- aggregate statistics.
+    PUT    /moods/by-client-id/{client_id} -- replay-safe create or update
+                                  for offline sync (see app/sync.py).
     GET    /moods/{id}         -- retrieve a single entry.
     PUT    /moods/{id}         -- replace an entry (score and note).
     DELETE /moods/{id}         -- delete an entry.
 """
 
+import uuid
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response, status
 from pydantic import AfterValidator
 from pydantic_core import PydanticCustomError
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
+from app import sync
 from app.auth import get_current_user
 from app.database import get_db
 from app.models import MoodEntry, User
-from app.schemas import MoodCreate, MoodList, MoodResponse, MoodStats
+from app.schemas import (
+    MoodCreate,
+    MoodList,
+    MoodResponse,
+    MoodStats,
+    MoodSyncResponse,
+    MoodUpsert,
+    RevisionConflict,
+)
 
 router = APIRouter(prefix="/moods", tags=["Mood Entries"])
 
@@ -106,13 +118,14 @@ def create_mood(
     - **score**: integer from 1 (very bad) to 10 (excellent).
     - **note**: optional free-text journal note (max 2000 characters).
 
-    The server assigns `id` and `created_at` (the current time, UTC).
+    The server assigns `id`, `created_at` (the current time, UTC), a
+    random UUID `client_id` and `revision` 1.
     """
     entry = MoodEntry(
         user_id=current_user.id,
         score=mood_in.score,
         note=mood_in.note,
-    )
+    )  # client_id and revision come from the column defaults (models.py)
     db.add(entry)
     db.commit()
     db.refresh(entry)
@@ -237,6 +250,57 @@ def mood_stats(
 
 
 # ---------------------------------------------------------------------------
+# PUT /moods/by-client-id/{client_id}  (offline sync, Lecture 7)
+# ---------------------------------------------------------------------------
+
+@router.put(
+    "/by-client-id/{client_id}",
+    response_model=MoodSyncResponse,
+    summary="Create or update an entry by its client UUID (replay-safe)",
+    responses={
+        201: {"model": MoodSyncResponse, "description": "Created with revision 1"},
+        404: {"description": "base_revision is not null, but this user has no entry with this client_id"},
+        409: {"model": RevisionConflict, "description": "base_revision is not the current revision; nothing applied"},
+    },
+)
+def upsert_mood_by_client_id(
+    mood_in: MoodUpsert,
+    client_id: uuid.UUID = Path(..., description="The entry's UUID, chosen by the client"),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> Response:
+    """
+    Idempotent create-or-update for a client that syncs later.
+
+    Processing order:
+
+    1. Authenticate (401).
+    2. Validate the path and body (422).
+    3. If this user has already sent this `operation_id`, return the
+       stored acknowledgement (same status and body); change nothing.
+    4. Look up the entry by the user and `client_id`.
+    5. No entry: `base_revision` null creates it with revision 1 (201);
+       any other `base_revision` gives 404.
+    6. `base_revision` equals the entry's revision: apply the change and
+       add 1 to the revision (200).
+    7. Otherwise 409 `{"detail": {"code": "revision_conflict",
+       "server_entry": ...}}`, and nothing is applied. The client
+       resolves it with a new `operation_id`.
+
+    The acknowledgement of steps 5 and 6 is stored in the same
+    transaction as the change. `created_at` is required to create and
+    ignored on updates. Steps 3-7 are in app/sync.py.
+    """
+    # Canonical form: the same UUID in upper case finds the same entry.
+    outcome = sync.apply_operation(db, current_user.id, str(client_id), mood_in)
+    return Response(
+        content=outcome.body,
+        status_code=outcome.status_code,
+        media_type="application/json",
+    )
+
+
+# ---------------------------------------------------------------------------
 # GET /moods/{mood_id}
 # ---------------------------------------------------------------------------
 
@@ -277,7 +341,8 @@ def update_mood(
     Replace the score and note of an existing mood entry.
 
     The body has the same shape as for POST: `score` is required, and an
-    omitted `note` is stored as null. `created_at` does not change.
+    omitted `note` is stored as null. `created_at` does not change;
+    `revision` goes up by one.
 
     Returns 404 if the entry does not exist or belongs to another user.
     """
@@ -285,6 +350,11 @@ def update_mood(
 
     entry.score = mood_in.score
     entry.note = mood_in.note
+    # Computed by the database (SET revision = revision + 1), so two
+    # concurrent PUTs cannot both produce the same revision number.
+    entry.revision = MoodEntry.revision + 1
+    # This revision was not produced by a sync operation.
+    entry.last_operation_id = None
 
     db.commit()
     db.refresh(entry)

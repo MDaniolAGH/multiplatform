@@ -80,6 +80,9 @@ nav:
   - Meeting 4:
     - "Lecture 4: Interaction, Local State and Forms": lectures/lecture-04-interaction-state-forms/README.md
     - "Lab 4: Interaction and Local State": labs/lab-04-interaction-state/README.md
+  - Meeting 5:
+    - "Lecture 5: Architecture, Shared State and Navigation": lectures/lecture-05-architecture-state-navigation/README.md
+    - "Lab 5: Shared State and Navigation": labs/lab-05-shared-state-navigation/README.md
   # Release a later meeting by linking its folders under docs/labs and
   # docs/lectures, then adding it here. Only linked folders are published.
 
@@ -107,6 +110,7 @@ exclude_docs: |
   **/TEACHER_WALKTHROUGH.md
   **/AGENTS.md
   **/ACCEPTANCE.md
+  **/ARCHITECTURE.md
   **/CLAUDE.md
   **/SPEAKER_NOTES.md
   **/TRANSCRIPT.md

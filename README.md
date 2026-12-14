@@ -30,11 +30,12 @@ Materials are published here as the course progresses.
 | **Meeting 2** | [Lecture 2: Dart, Widgets and Layout](lectures/lecture-02-dart-widgets-layout/README.md) | [Lab 2: Dart Fundamentals](labs/lab-02-dart-fundamentals/README.md), with assignment A2 |
 | **Meeting 3** | Lecture 3: Engineering Workflow and Agentic SDLC, given in class; [Guide 3](guides/agentic-sdlc/README.md) describes the same workflow | [Lab 3: First Flutter Screen](labs/lab-03-first-flutter-screen/README.md), with assignment A3 |
 | **Meeting 4** | [Lecture 4: Interaction, Local State and Forms](lectures/lecture-04-interaction-state-forms/README.md), with the [starter code](lectures/lecture-04-interaction-state-forms/README.md#get-the-code) | [Lab 4: Interaction and Local State](labs/lab-04-interaction-state/README.md), the first agent-assisted task |
+| **Meeting 5** | [Lecture 5: Architecture, Shared State and Navigation](lectures/lecture-05-architecture-state-navigation/README.md), with the [starter code](lectures/lecture-05-architecture-state-navigation/README.md#get-the-code) | [Lab 5: Shared State and Navigation](labs/lab-05-shared-state-navigation/README.md) |
 
 Labs 1 and 2 have a one-page cheatsheet, linked in the menu.
 
-!!! tip "Flutter 3.50"
-    All course code now uses Flutter 3.50, the current stable release. If you installed Flutter earlier, run `flutter upgrade` (see [Getting Ready](resources/GETTING_READY.md), Step 3).
+!!! tip "Flutter 3.50.2 or later"
+    All course code now uses Flutter 3.50, the current stable release, and needs 3.50.2 or later. If you installed Flutter earlier, run `flutter upgrade` (see [Getting Ready](resources/GETTING_READY.md), Step 3).
 
 The [course backend](mood-tracker-api/README.md), a small Mood Tracker API, is in the repository too. You need it from Lecture 6, with Python 3.11 or newer (see [Getting Ready](resources/GETTING_READY.md), Step 9).
 

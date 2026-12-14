@@ -38,7 +38,8 @@ def test_create_returns_201_with_all_fields(client, auth_headers):
     response = client.post("/moods", json={"score": 8, "note": "Good lab session"}, headers=auth_headers)
     assert response.status_code == 201
     body = response.json()
-    assert set(body) == {"id", "score", "note", "created_at"}
+    # client_id and revision were added for offline sync (Lecture 7).
+    assert set(body) == {"id", "client_id", "revision", "score", "note", "created_at"}
     assert isinstance(body["id"], int)
     assert body["score"] == 8
     assert body["note"] == "Good lab session"
@@ -157,7 +158,7 @@ def test_put_replaces_score_and_note_but_not_created_at(client, auth_headers):
     )
     assert response.status_code == 200
     updated = response.json()
-    assert updated == {**entry, "score": 9, "note": "After"}
+    assert updated == {**entry, "score": 9, "note": "After", "revision": entry["revision"] + 1}
     assert client.get(f"/moods/{entry['id']}", headers=auth_headers).json() == updated
 
 
